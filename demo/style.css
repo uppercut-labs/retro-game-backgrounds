@@ -1,0 +1,183 @@
+:root {
+  color-scheme: dark;
+  --cream: #f3ebdc;
+  --muted: #ced3cf;
+  --line: rgba(236, 245, 231, 0.36);
+  --glass: rgba(5, 17, 23, 0.72);
+  --lime: #ddf5a8;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  min-width: 320px;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #111b22;
+  color: var(--cream);
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+}
+retro-game-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(4, 13, 19, 0.89) 0%, rgba(4, 13, 19, 0.51) 53%, rgba(4, 13, 19, 0.12) 100%),
+    linear-gradient(0deg, rgba(4, 13, 19, 0.8), transparent 36%);
+}
+.shell {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px clamp(22px, 5vw, 80px) 22px;
+}
+.masthead,
+.panel-title,
+footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.masthead {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.hero {
+  width: min(850px, 100%);
+  margin: auto 0;
+  padding: clamp(64px, 9vh, 130px) 0 72px;
+}
+h1 {
+  font:
+    normal clamp(48px, 7vw, 112px)/0.95 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.04em;
+  margin: 0 0 28px;
+  text-wrap: balance;
+}
+.intro {
+  max-width: 560px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.55;
+}
+button {
+  appearance: none;
+  border: 1px solid var(--lime);
+  background: var(--lime);
+  color: #0c1c20;
+  padding: 16px 20px;
+  min-height: 52px;
+  margin: 16px 16px 8px 0;
+  font:
+    700 15px "Trebuchet MS",
+    Verdana,
+    sans-serif;
+  cursor: pointer;
+}
+button:hover,
+button:focus-visible {
+  background: #f3ffd9;
+}
+#proof-result {
+  color: var(--muted);
+  font-size: 14px;
+}
+.control-panel {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  padding: 22px 26px 16px;
+}
+.panel-title h2 {
+  margin: 0;
+  font-size: 18px;
+  color: var(--cream);
+}
+.panel-title span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 2.2fr repeat(3, 1fr);
+  gap: 14px;
+  margin: 20px 0 12px;
+}
+label {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+}
+select {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 11px 12px;
+  min-height: 46px;
+  background: rgba(2, 15, 21, 0.88);
+  border: 1px solid var(--line);
+  color: var(--cream);
+  font:
+    15px "Trebuchet MS",
+    Verdana,
+    sans-serif;
+}
+select:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+#status {
+  margin: 13px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+footer {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+@media (max-width: 850px) {
+  .controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .controls label:nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+}
+@media (max-width: 600px) {
+  .shell {
+    padding: 18px;
+  }
+  .hero {
+    padding: 70px 0 55px;
+  }
+  h1 {
+    font-size: clamp(44px, 12vw, 72px);
+  }
+  .control-panel {
+    padding: 18px;
+  }
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+  }
+}

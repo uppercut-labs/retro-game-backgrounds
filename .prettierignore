@@ -1,0 +1,11 @@
+.claude/
+dist/
+demo-dist/
+node_modules/
+package-lock.json
+src/posters/
+# Written by scripts/sync-scenes.ts and the scene exporter; formatting them would break `sync --check`.
+src/scenes/generated/*.ts
+!src/scenes/generated/mesh-codec.ts
+src/catalog.ts
+src/scene-ids.ts

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111b22" />
+    <link rel="icon" href="data:," />
+    <title>Retro Game Backgrounds</title>
+    <link rel="stylesheet" href="/demo/style.css" />
+  </head>
+  <body>
+    <retro-game-background
+      id="world"
+      scene="tape-terraces"
+      console="dreamcast"
+      motion="ambient"
+      quality="auto"
+      aria-hidden="true"
+    ></retro-game-background>
+    <div class="veil" aria-hidden="true"></div>
+    <main class="shell">
+      <header class="masthead"><span>Uppercut Labs</span></header>
+      <section class="hero" aria-labelledby="title">
+        <h1 id="title">Retro Game Backgrounds</h1>
+        <p class="intro">
+          Twenty-five procedural scenes you can put behind a website, rendered in the style of the Dreamcast, N64 or
+          PSX. The page in front stays ordinary HTML and works as usual.
+        </p>
+        <button id="proof" type="button">Click to test the foreground</button>
+        <span id="proof-result" role="status" aria-live="polite">This button sits above the canvas.</span>
+      </section>
+      <section class="control-panel" aria-labelledby="controls-title">
+        <div class="panel-title">
+          <h2 id="controls-title">Try a scene</h2>
+          <span id="scene-number">1 of 25</span>
+        </div>
+        <div class="controls">
+          <label
+            >Console<select id="console">
+              <option value="dreamcast">Dreamcast</option>
+              <option value="n64">N64</option>
+              <option value="psx">PSX</option>
+            </select></label
+          >
+          <label>Scene<select id="scene"></select></label>
+          <label
+            >Camera<select id="camera">
+              <option value="survey">Survey</option>
+              <option value="detail">Detail</option>
+            </select></label
+          >
+          <label
+            >Motion<select id="motion">
+              <option value="ambient">Ambient</option>
+              <option value="fixed">Fixed</option>
+              <option value="cinematic">Cinematic</option>
+              <option value="still">Still</option>
+            </select></label
+          >
+          <label
+            >Quality<select id="quality">
+              <option value="auto">Auto</option>
+              <option value="high">High</option>
+              <option value="low">Low</option>
+            </select></label
+          >
+        </div>
+        <p id="status" role="status" aria-live="polite">Tape Terraces is playing behind this page.</p>
+      </section>
+      <footer><span>25 scenes in 3 console looks</span><span>&copy; 2026 Devin Thomas / Uppercut Labs</span></footer>
+    </main>
+    <script type="module" src="/demo/main.ts"></script>
+  </body>
+</html>
