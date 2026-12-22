@@ -197,6 +197,20 @@ The scripts and tests are TypeScript that Node 22.18 or later runs directly, wit
 
 With the demo running, `npm run qa:browser` checks rendering, fallback, context restore, console switching, reduced motion, hidden-page pausing and mobile layout in headless Chrome. Set `BACKGROUNDS_URL` if Vite chose a port other than 5173, and `CHROME_PATH` if Chrome isn't installed in the usual place. `npm run capture:posters` re-renders all 75 fallback posters into `src/posters/<console>/`, and `npm run sync` embeds them in the scene modules. You only need to do this after changing a render profile.
 
+## Releasing
+
+Bump `version` in `package.json`, run `npm install` and merge that to `main`. Then, from a clean checkout of `main`:
+
+```sh
+npm ci
+npm run check
+npm test
+npm pack
+gh release create v<version> uppercut-labs-retro-game-backgrounds-<version>.tgz --target "$(git rev-parse HEAD)" --title <version> --generate-notes
+```
+
+Publishing the release starts the `Publish to npm` workflow, which uploads the attached tarball through npm [trusted publishing](https://docs.npmjs.com/trusted-publishers). It needs no npm token and nobody approves it. The release is done when `npm view @uppercut-labs/retro-game-backgrounds version` prints the new version.
+
 ## License and credit
 
 Retro Game Backgrounds is **source available under Apache License 2.0 with the Commons Clause License Condition v1.0**. It is free to install and can be used on commercial websites. The Commons Clause restricts selling the library itself, or a product or service whose value derives entirely or substantially from its functionality. See [LICENSE](LICENSE) for the exact terms and [NOTICE](NOTICE) for attribution to Devin Thomas and Uppercut Labs. Websites that use it don't need a visible credit link.
